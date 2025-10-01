@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+       // variable declration
+        let number
+        number=10
+        const number2=30
+        console.log('number 1 is ',number,'number 2 is ',number2)
+        //arrays
+        let arr=[1,2,3,"hello",true]
+        arr.push(20)
+        arr.unshift(30)
+        for(let i=0;i<arr.length;i++){
+            console.log(arr[i])
+        }
+         arr.pop()
+         arr.shift()
+         for(let i=0;i<arr.length;i++){
+            console.log(arr[i])
+        } 
+        //object
+        const user={
+            name:'aysha',
+            age:'21',
+            degree:'bca'
+        }
+        user.place='vilathur'
+        delete user.age
+        console.log(user)
+        //function declaration
+        function sum(a,b){
+            return a+b
+        }
+        console.log('result:',sum(20,5))
+        
+        function greet(){
+            console.log('Hello Everyone')
+        }
+        greet()
+        //function expression
+        const name=function greet(){
+             console.log('Aysha') 
+        }
+        name()
+        //arrow function
+         let arrow= ()=>{
+             console.log('Arrow function')
+         }
+         arrow()
+
+         let sumfn=(a,b)=>{
+            return a+b
+         }
+         console.log('result: ',sumfn(10,20)) 
+         let sumexpression=(a,b)=>a+b    //short expression
+         console.log('result:',sumexpression(30,60))
+         //alert function
+         alert('please save')
+         //prompt function
+         const promptfn=prompt('enter your name:')
+         console.log(promptfn)
+         //confirm function
+         let conf=confirm('you want to quit')
+         console.log('sure:',conf)
+         //setTimout function
+        function time(){
+             console.log('hi guyss')
+        }
+        setTimeout(time,1000)
+
+    </script>
+</body>
+</html>
