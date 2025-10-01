@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>POSTASIDE</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+
+<body>
+    <div class="bg-gray-800 w-screen h-screen">
+        <!--Head part-->
+        <header class=" text-white">
+            <nav class="max-w-6xl mx-auto flex flex-col sm:flex-row justify-between items-center p-4">
+                <h1 class="text-2xl font-bold mb-2 sm:mb-0 hover:bg-red-300">Postaside</h1>
+                <ul class="flex space-x-4">
+                    <li><a href="" class="hover:underline focus:outline-2  ">Feature</a>
+                    </li>
+                    <li><a href="#" class="hover:underline focus:outline-2">Pricing</a>
+                    </li>
+                    <li><a href="#" class="hover:underline focus:outline-2">Login</a>
+                    </li>
+                    <li><a href="#" class="hover:underline focus:outline-2 ">Logout</a>
+                    </li>
+                    <li><a href="#"><i id="user" class="fa-solid fa-user"></i></a>
+                    </li>
+                </ul>
+            </nav>
+        </header>
+        <!-- main part-->
+        <main>
+            <div class="flex-col text-center">
+                <h6 class="text-white font-bold font-serif sm:text-4xl md:text-3xl lg:text-5xl text-base/10">Atuomate &
+                    Grow You <br> Social Media Presence</h6>
+                <p class="text-white text-base/10">Add your social media posts, and well automatically
+                    posts to your channel at random</p>
+                <button class="text-white  rounded-md h-10 p-2 bg-black cursor-pointer">Get Started For Free</button>
+            </div>
+
+            <div class="-mt-32 max-w-6xl mx-auto bg-white rounded-xl shadow-lg p-8 relative top-35">
+                <h1 class="text-3xl font-bold mb-6 text-gray-800">My Posts</h1>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Card 1 -->
+                    <div
+                        class="bg-white rounded-lg shadow p-4 hover:-translate-y-2 hover:shadow-2xl transition duration-300">
+                        <img src="/Day1/assets/img1.jpeg" class="rounded mb-4" alt="Cherries">
+                        <p class="mb-2 text-gray-700">Autem asperiores dolor delectus libero est.
+                            Fuga blanditiis porro aut numquam ex eligend. </p>
+                        <p class="text-sm text-gray-500">October 1, 2021</p>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <div
+                        class="bg-white rounded-lg shadow p-4 hover:-translate-y-2 hover:shadow-2xl transition duration-300">
+                        <img src="/Day1/assets/img2.jpeg" class="rounded mb-4" alt="Avocado">
+                        <p class="mb-2 text-gray-700">Non labore excepturi officia sed id exercitationem autem. Minus
+                            dolorum et quidem sit ab.</p>
+                        <p class="text-sm text-gray-500">September 30, 2021</p>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div
+                        class="bg-white rounded-lg shadow p-4 hover:-translate-y-2 hover:shadow-2xl transition duration-300">
+                        <img src="/Day1/assets/img3.jpeg" class="rounded mb-4" alt="Bananas">
+                        <p class="mb-2 text-gray-700">Facere sit qui non presentium occaecati occaecati. Dolores a sed
+                            similique ratione vel.</p>
+                        <p class="text-sm text-gray-500">June 15, 2021</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+    </div>
+    <div id="modal" class="fixed inset-0 flex justify-center items-center hidden bg-black/50 ">
+        <div class="w-96 bg-blue-100 text-center p-6 rounded border-black border-2 relative">
+            <!--Close Icon-->
+            <i id="closeModal"
+                class="fa-solid fa-x absolute top-2 right-4 text-lg cursor-pointer hover:text-red-600"></i>
+
+            <!-- Modal-->
+            <img src="/Day1/assets/userdp.webp" alt="User Profile Picture" class="w-30 h-20 mx-auto mb-4 rounded-full">
+            <div class="space-y-3 text-left">
+                <label for="name" class="block font-semibold">Name:</label>
+                <input id="name" type="text" placeholder="Enter your name"
+                    class="w-full p-2 rounded border border-gray-400">
+
+                <label for="age" class="block font-semibold">Age:</label>
+                <input id="age" type="text" placeholder="Enter your age"
+                    class="w-full p-2 rounded border border-gray-400">
+
+                <label for="hobby" class="block font-semibold">Hobbies:</label>
+                <input id="hobby" type="text" placeholder="Enter your hobbies"
+                    class="w-full p-2 rounded border border-gray-400">
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const myProfile = document.getElementById('user');
+        const modal = document.getElementById('modal');
+        const closeModal = document.getElementById('closeModal');
+
+        myProfile.addEventListener('click', () => {
+            modal.classList.remove('hidden');
+        });
+
+        closeModal.addEventListener('click', () => {
+            modal.classList.add('hidden');
+        });
+    </script>
+</body>
+
+</html>
