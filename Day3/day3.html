@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+
+<body>
+    <div id="modal" class=" flex justify-center align-items-center ">
+        <div class="w-96  text-center p-6 rounded border-black border-2 mt-20">
+            <!--box-->
+            <img src="/Day1/assets/userdp.webp" alt="User Profile Picture" class="w-30 h-20 mx-auto mb-4 rounded-full">
+            <div>
+                <form id="demoForm" class="space-y-3 text-left">
+                    <label for="name" class="block font-semibold">Name:</label>
+                    <input id="name" type="text" placeholder="Enter your name" name="name"
+                        class="w-full p-2 rounded border border-gray-400">
+                    <p id="namefeedback" class="mt-2 text-sm"></p>
+
+                    <label for="email" class="block font-semibold">Email:</label>
+                    <input id="email" type="email" placeholder="Enter your email" name="email"
+                        class="w-full p-2 rounded border border-gray-400">
+                    <p id="emailfeedback" class=" text-sm"></p>
+
+                    <label for="password" class="block font-semibold">Password:</label>
+                    <input id="password" type="password" placeholder="enter your password" name="password"
+                        class="w-full p-2 rounded border border-gray-400">
+                    <p id="passwordfeedback" class=" text-sm"></p>
+
+
+
+                    <button id="button" type="submit"
+                        class="border border-1  border-black bg-blue-500 rounded text-white p-1">Submit</button>
+                    <p id="feedback" class="mt-2 text-sm"></p>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- java script -->
+    <script>
+    const demoForm = document.getElementById('demoForm')
+    const nameInput = document.getElementById('name')
+    const emailInput = document.getElementById('email')
+    const passwordInput = document.getElementById('password')
+    const nameFeedback = document.getElementById('namefeedback')
+    const emailFeedback = document.getElementById('emailfeedback')
+    const passwordFeedback = document.getElementById('passwordfeedback')
+    const finalFeedback = document.getElementById('feedback')
+    
+    // Regular expression pattern
+    const namePattern = /^[A-Za-z]+\s+[A-Za-z]+$/;
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    const passwordPattern = /^(?=.*[a-z])(?=.*\d)(?=.*[@$!%*?&]).{8,}$/;
+    
+    // Name check function
+    function nameCheck() {
+        const name = nameInput.value.trim();
+        if (!namePattern.test(name)) {
+            nameFeedback.textContent = "Incorrect name. Please provide first and last name.";
+            nameFeedback.className = "text-red-600";
+        } else {
+            nameFeedback.textContent = "";
+        }
+        return namePattern.test(name);
+    }
+
+    nameInput.addEventListener('blur', nameCheck);
+
+    // Email check function
+    function emailCheck() {
+        const email = emailInput.value.trim();
+        if (!emailPattern.test(email)) {
+            emailFeedback.textContent = "Please enter a valid email.";
+            emailFeedback.className = "text-red-600";
+        } else {
+            emailFeedback.textContent = "";
+        }
+        return emailPattern.test(email);
+    }
+
+    emailInput.addEventListener('blur', emailCheck);
+
+    // Password check function
+    function passwordCheck() {
+        const password = passwordInput.value.trim();
+        if (!passwordPattern.test(password)) {
+            passwordFeedback.textContent = "Incorrect password. It must be at least 8 characters long and include a number, lowercase letter, and special character.";
+            passwordFeedback.className = "text-red-600";
+        } else {
+            passwordFeedback.textContent = "";
+        }
+        return passwordPattern.test(password);
+    }
+
+    passwordInput.addEventListener('input', passwordCheck);
+
+    // Form submit event
+    demoForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        
+        const allOk = nameCheck() && emailCheck() && passwordCheck();
+        
+        if (allOk) {
+            finalFeedback.textContent = "All good, form submitting...";
+            finalFeedback.className = "text-green-600";
+            demoForm.submit();  // form submission
+        } else {
+            finalFeedback.textContent = "Please fix the errors in the form before submitting.";
+            finalFeedback.className = "text-red-600";
+        }
+    });
+</script>
+</body>
+
+</html>

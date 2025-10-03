@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>POSTASIDE</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+
+<body>
+    <div class="bg-gray-800 w-screen h-screen">
+        <!--Head part-->
+        <header class=" text-white">
+            <nav class="max-w-6xl mx-auto flex flex-col sm:flex-row justify-between items-center p-4">
+                <h1 class="text-2xl font-bold mb-2 sm:mb-0 hover:bg-red-300">Postaside</h1>
+                <ul class="flex space-x-4">
+                    <li><a href="" class="hover:underline focus:outline-2  ">Feature</a>
+                    </li>
+                    <li><a href="#" class="hover:underline focus:outline-2">Pricing</a>
+                    </li>
+                    <li><a href="#" class="hover:underline focus:outline-2">Login</a>
+                    </li>
+                    <li><a href="#" class="hover:underline focus:outline-2 ">Logout</a>
+                    </li>
+                    <li><a href="#"><i id="user" class="fa-solid fa-user"></i></a>
+                    </li>
+                </ul>
+            </nav>
+        </header>
+        <!-- main part-->
+        <main>
+            <div class="flex-col text-center">
+                <h6 class="text-white font-bold font-serif sm:text-4xl md:text-3xl lg:text-5xl text-base/10">Atuomate &
+                    Grow You <br> Social Media Presence</h6>
+                <p class="text-white text-base/10">Add your social media posts, and well automatically
+                    posts to your channel at random</p>
+                <button class="text-white  rounded-md h-10 p-2 bg-black cursor-pointer">Get Started For Free</button>
+            </div>
+
+            <div class="-mt-32 max-w-6xl mx-auto bg-white rounded-xl shadow-lg p-8 relative top-35">
+                <h1 class="text-3xl font-bold mb-6 text-gray-800">My Posts</h1>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Card 1 -->
+                    <div
+                        class="bg-white rounded-lg shadow p-4 hover:-translate-y-2 hover:shadow-2xl transition duration-300">
+                        <img src="/Day1/assets/img1.jpeg" class="rounded mb-4" alt="Cherries">
+                        <p class="mb-2 text-gray-700">Autem asperiores dolor delectus libero est.
+                            Fuga blanditiis porro aut numquam ex eligend. </p>
+                        <p class="text-sm text-gray-500">October 1, 2021</p>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <div
+                        class="bg-white rounded-lg shadow p-4 hover:-translate-y-2 hover:shadow-2xl transition duration-300">
+                        <img src="/Day1/assets/img2.jpeg" class="rounded mb-4" alt="Avocado">
+                        <p class="mb-2 text-gray-700">Non labore excepturi officia sed id exercitationem autem. Minus
+                            dolorum et quidem sit ab.</p>
+                        <p class="text-sm text-gray-500">September 30, 2021</p>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div
+                        class="bg-white rounded-lg shadow p-4 hover:-translate-y-2 hover:shadow-2xl transition duration-300">
+                        <img src="/Day1/assets/img3.jpeg" class="rounded mb-4" alt="Bananas">
+                        <p class="mb-2 text-gray-700">Facere sit qui non presentium occaecati occaecati. Dolores a sed
+                            similique ratione vel.</p>
+                        <p class="text-sm text-gray-500">June 15, 2021</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+    </div>
+    <div id="modal" class="fixed inset-0 flex justify-center items-center hidden bg-black/50 ">
+        <div class="w-96 bg-blue-100 text-center p-6 rounded border-black border-2 relative">
+            <!--Close Icon-->
+            <i id="closeModal"
+                class="fa-solid fa-x absolute top-2 right-4 text-lg cursor-pointer hover:text-red-600"></i>
+
+            <!-- Modal-->
+            <img src="/Day1/assets/userdp.webp" alt="User Profile Picture" class="w-30 h-20 mx-auto mb-4 rounded-full">
+            <div>
+                <form id="demoForm" class="space-y-3 text-left" action="">
+                <label for="name" class="block font-semibold">Name:</label>
+                <input id="name" type="text" placeholder="Enter your name"
+                    class="w-full p-2 rounded border border-gray-400">
+                    <p id="namefeedback" class="mt-2 text-sm"></p>
+
+                <label for="email" class="block font-semibold">Email:</label>
+                <input id="email" type="email" placeholder="Enter your email"
+                    class="w-full p-2 rounded border border-gray-400">
+                    <p id="emailfeedback" class="mt-2 text-sm"></p>
+
+                <label for="password" class="block font-semibold">Password:</label>
+                <input id="password" type="password" placeholder="enter your password"
+                    class="w-full p-2 rounded border border-gray-400">
+                    <p id="passwordfeedback" class="mt-2 text-sm"></p>
+
+                  <button id="button" type="submit" class="border border-1  border-black bg-blue-500 rounded text-white p-1">Submit</button>
+                  <p id="feedback" class="mt-2 text-sm"></p>
+                  </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const myProfile = document.getElementById('user');
+        const modal = document.getElementById('modal');
+        const closeModal = document.getElementById('closeModal');
+
+        myProfile.addEventListener('click', () => {
+            modal.classList.remove('hidden');
+        });
+
+        closeModal.addEventListener('click', () => {
+            modal.classList.add('hidden');
+        });
+
+        
+    const demoForm = document.getElementById('demoForm')
+    const nameInput = document.getElementById('name')
+    const emailInput = document.getElementById('email')
+    const passwordInput = document.getElementById('password')
+    const nameFeedback = document.getElementById('namefeedback')
+    const emailFeedback = document.getElementById('emailfeedback')
+    const passwordFeedback = document.getElementById('passwordfeedback')
+    const finalFeedback = document.getElementById('feedback')
+    
+    // Regular expression pattern
+    const namePattern = /^[A-Za-z]+\s+[A-Za-z]+$/;
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    const passwordPattern = /^(?=.*[a-z])(?=.*\d)(?=.*[@$!%*?&]).{8,}$/;
+    
+    // Name check function
+    function nameCheck() {
+        const name = nameInput.value.trim();
+        if (!namePattern.test(name)) {
+            nameFeedback.textContent = "Incorrect name. Please provide first and last name.";
+            nameFeedback.className = "text-red-600";
+        } else {
+            nameFeedback.textContent = "";
+        }
+        return namePattern.test(name);
+    }
+
+    nameInput.addEventListener('blur', nameCheck);
+
+    // Email check function
+    function emailCheck() {
+        const email = emailInput.value.trim();
+        if (!emailPattern.test(email)) {
+            emailFeedback.textContent = "Please enter a valid email.";
+            emailFeedback.className = "text-red-600";
+        } else {
+            emailFeedback.textContent = "";
+        }
+        return emailPattern.test(email);
+    }
+
+    emailInput.addEventListener('blur', emailCheck);
+
+    // Password check function
+    function passwordCheck() {
+        const password = passwordInput.value.trim();
+        if (!passwordPattern.test(password)) {
+            passwordFeedback.textContent = "Incorrect password. It must be at least 8 characters long and include a number, lowercase letter, and special character.";
+            passwordFeedback.className = "text-red-600";
+        } else {
+            passwordFeedback.textContent = "";
+        }
+        return passwordPattern.test(password);
+    }
+
+    passwordInput.addEventListener('input', passwordCheck);
+
+    // Form submit event
+    demoForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        
+        const allOk = nameCheck() && emailCheck() && passwordCheck();
+        
+        if (allOk) {
+            finalFeedback.textContent = "All good, form submitting...";
+            finalFeedback.className = "text-green-600";
+            demoForm.submit();  // Proceed with form submission
+        } else {
+            finalFeedback.textContent = "Please fix the errors in the form before submitting.";
+            finalFeedback.className = "text-red-600";
+        }
+    });
+
+
+    </script>
+</body>
+
+</html>
