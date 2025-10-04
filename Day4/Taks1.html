@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+
+<body class="bg-gray-50">
+    <div class="max-w-2xl mx-auto mt-10 p-4">
+        <h2 class="text-2xl font-bold mb-4">FAQ</h2>
+
+        <!--faq container-->
+        <div id="faqContainer" class="space-y-2">
+            <div class="faq-item border border-gray-300 rounded">
+                <button
+                    class="question flex justify-between items-center w-full px-4 py-3 text-left font-medium text-gray-800">
+                    What is Event Delegation?
+                    <i class="fa-solid fa-angle-down transition-transform duration-200"></i>
+                </button>
+                <div class="answer px-4 py-3 text-gray-600 hidden">
+                    Event delegation is a JavaScript technique where a single event listener on a parent handles events
+                    from multiple child elements using event bubbling.
+                </div>
+            </div>
+
+            <div class="faq-item border border-gray-300 rounded">
+                <button
+                    class="question flex justify-between items-center w-full px-4 py-3 text-left font-medium text-gray-800">
+                    What is event bubbling in JavaScript?
+                    <i class="fa-solid fa-angle-down transition-transform duration-200"></i>
+                </button>
+                <div class="answer px-4 py-3 text-gray-600 hidden">
+                    Event bubbling means that an event starts from the target element and bubbles up to its ancestors in
+                    the DOM tree.
+                </div>
+            </div>
+
+            <div class="faq-item border border-gray-300 rounded">
+                <button
+                    class="question flex justify-between items-center w-full px-4 py-3 text-left font-medium text-gray-800">
+                    How do you stop propagation?
+                    <i class="fa-solid fa-angle-down transition-transform duration-200"></i>
+                </button>
+                <div class="answer px-4 py-3 text-gray-600 hidden">
+                    You can stop propagation using <code>event.stopPropagation()</code> to prevent the event from
+                    bubbling up.
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!--event delegation-->
+    <script>
+        const faqContainer = document.getElementById("faqContainer");
+        faqContainer.addEventListener("click",(e)=> {
+            const question = e.target.closest(".question");
+            if (!question) return;
+            const faqItem = question.parentElement;
+            const answer = faqItem.querySelector(".answer");
+            const icon = question.querySelector("i");
+            // toggle 
+            answer.classList.toggle("hidden");
+            icon.classList.toggle("rotate-180");
+        });
+    </script>
+</body>
+
+</html>
